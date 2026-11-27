@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum BookingStatus {
+  WAITING
+  COMPLETED
+  CANCELLED
+}
+
+model Booking {
+  id                Int           @id @default(autoincrement())
+  name              String        @db.VarChar(100)
+  phoneNumber       String        @db.VarChar(20)
+  barberName        String        @db.VarChar(30)
+
+  telegramChatId String?
+  telegramLinkToken String?       @unique
+
+  status            BookingStatus @default(WAITING)
+
+  nextNotifiedAt DateTime?
+  turnNotifiedAt DateTime?
+
+  createdAt         DateTime      @default(now())
+  completedAt       DateTime?
+
+  @@index([barberName])
+  @@index([createdAt])
+  @@index([barberName, status, createdAt])
+}

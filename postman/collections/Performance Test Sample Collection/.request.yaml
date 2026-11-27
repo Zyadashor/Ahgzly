@@ -1,0 +1,19 @@
+$kind: http-request
+name: ""
+url: http://localhost:5000/api/auth/login
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"username\": \"Zyad Ashor\",\r
+
+    \  \"password\": \"Mazoh1977@\"\r
+
+    }"
+auth:
+  type: apikey
+  credentials:
+    key: x-admin-key
+    value: Ahgzly_Admin_2026_Secure_Key
+order: 1000
